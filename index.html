@@ -1,54 +1,135 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10152b">
 <title>Reward Money - Daily Fun Challenge</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#10152b;color:white;overflow-x:hidden}
-header{padding:25px 15px;text-align:center;background:linear-gradient(135deg,#202b55,#38245f);position:relative;overflow:hidden}
-h1{color:#ffd34e;margin:0;font-size:30px}
+:root{--gold:#ffd34e;--panel:#202b55}
+body{
+margin:0;font-family:Arial,sans-serif;
+background:radial-gradient(circle at top,#202b55,#10152b 65%);
+color:white;overflow-x:hidden;min-height:100vh
+}
+#moneyRain{
+position:fixed;inset:0;overflow:hidden;
+pointer-events:none;z-index:5
+}
+header{
+padding:25px 15px;text-align:center;
+background:linear-gradient(135deg,#202b55,#38245f);
+position:relative;z-index:2
+}
+h1{color:var(--gold);margin:0;font-size:30px}
 header p{margin:8px}
-main{max-width:600px;margin:25px auto;padding:15px;position:relative;z-index:2}
-.card{background:#202b55;border-radius:18px;padding:24px;margin:18px 0;text-align:center;box-shadow:0 8px 25px #0004}
-button{background:#ffd34e;color:#17152b;border:0;padding:14px 22px;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer}
+main{max-width:600px;margin:20px auto;padding:15px;position:relative;z-index:2}
+.card{
+background:linear-gradient(145deg,#202b55,#192344);
+border:1px solid #ffffff18;border-radius:18px;
+padding:22px;margin:18px 0;text-align:center;
+box-shadow:0 8px 25px #0005
+}
+button{
+background:var(--gold);color:#17152b;border:0;
+padding:14px 22px;border-radius:12px;
+font-weight:bold;font-size:16px;cursor:pointer
+}
 button:disabled{opacity:.5}
-#question{font-size:22px;margin:22px 0;line-height:1.4}
-.option{display:block;width:100%;margin:10px 0}
-#result{font-size:19px;margin:18px}
-.ad{border:1px dashed #8995c5;padding:18px;border-radius:12px;text-align:center;color:#c8d0ee;margin:20px 0;background:#171e3b;min-height:110px}
-small{color:#c8d0ee}
 .sound{background:#34436f;color:white;margin-top:10px}
-.money{position:fixed;top:-60px;z-index:1;pointer-events:none;font-size:30px;animation:fall linear infinite;opacity:.8}
-@keyframes fall{0%{transform:translateY(-60px) rotate(0deg)}100%{transform:translateY(110vh) rotate(360deg)}}
 #musicStatus{font-size:12px;color:#d9dfff;margin-top:7px}
+#question{font-size:22px;margin:22px 0;line-height:1.4}
+.option{
+display:block;width:100%;margin:10px 0;
+text-align:left;background:#34436f;color:white;
+border:1px solid #6575a8
+}
+.option.correct{background:#176b4a}
+.option.wrong{background:#7a2938}
+#result{font-size:19px;margin:18px;min-height:24px}
+.ad{
+border:1px dashed #8995c5;padding:14px;
+border-radius:12px;text-align:center;
+color:#c8d0ee;margin:18px 0;
+background:#171e3b;min-height:100px
+}
+.ad strong{color:#ffd34e;font-size:12px}
+.ad-slot{min-height:60px;display:flex;align-items:center;justify-content:center}
+small{color:#c8d0ee}
+.pill{
+background:#101a39;border:1px solid #6675a8;
+border-radius:999px;padding:8px 13px;
+color:#ffe28a;font-weight:bold
+}
+.topline{
+display:flex;justify-content:space-between;
+align-items:center;gap:10px;flex-wrap:wrap
+}
+.money{
+position:absolute;top:-90px;left:0;
+pointer-events:none;will-change:transform;
+animation:fall linear forwards;
+filter:drop-shadow(0 4px 5px #0005)
+}
+@keyframes fall{
+0%{transform:translate3d(0,-90px,0) rotate(-20deg)}
+100%{transform:translate3d(var(--drift),110vh,0) rotate(420deg)}
+}
+.notice{font-size:12px;color:#aeb9df}
+footer{text-align:center;color:#9ba8d2;font-size:11px;padding:20px}
 </style>
 </head>
+
 <body>
+<div id="moneyRain" aria-hidden="true"></div>
 
 <header>
 <h1>💰 REWARD MONEY 💰</h1>
 <p>Play • Learn • Enjoy</p>
 <button class="sound" id="soundBtn" onclick="toggleSound()">🔊 SOUND ON</button>
-<div id="musicStatus">Tap SOUND ON to start music</div>
+<div id="musicStatus">Tap SOUND ON to start Money Music 🎵</div>
 </header>
 
 <main>
+
+<!-- TOP ADVERTISEMENT -->
+<div class="ad">
+<strong>ADVERTISEMENT</strong>
+<div class="ad-slot" id="topAdSlot">
+Your approved ad unit will appear here.
+</div>
+<small>Advertisement</small>
+</div>
+
 <div class="card">
-<h2>🎁 Daily Knowledge Challenge</h2>
+
+<div class="topline">
+<span class="pill">🎁 DAILY CHALLENGE</span>
+<span class="pill">⭐ Score: <b id="score">0</b></span>
+</div>
+
+<h2>Daily Knowledge Challenge</h2>
 <p>Answer fun questions and improve your knowledge.</p>
+
 <div id="question">Ready to play?</div>
 <div id="options"></div>
 <div id="result"></div>
+
 <button id="start" onclick="startGame()">START CHALLENGE</button>
-<p>Score: <b id="score">0</b></p>
+
+<p class="notice">Tap SOUND ON to enjoy background music.</p>
 </div>
 
+<!-- BOTTOM ADVERTISEMENT -->
 <div class="ad">
-<b>ADVERTISEMENT</b>
-<p>Advertisement space</p>
-<small>Ads may appear here after approval and integration.</small>
+<strong>ADVERTISEMENT</strong>
+<div class="ad-slot" id="bottomAdSlot">
+Your approved banner ad will appear here.
+</div>
+<small>Advertisement</small>
 </div>
 
 <div class="card">
@@ -56,7 +137,10 @@ small{color:#c8d0ee}
 <p>Enjoy free quizzes and daily knowledge challenges.</p>
 <small>No cash or bank-transfer rewards are promised.</small>
 </div>
+
 </main>
+
+<footer>REWARD MONEY • Play Fairly • Enjoy</footer>
 
 <script>
 const questions=[
@@ -67,44 +151,79 @@ const questions=[
 {q:"How many colours are in a rainbow?",a:["5","6","7"],c:2}
 ];
 
-let index=0,score=0,audioContext=null,soundEnabled=false;
+let index=0,score=0;
+let audioContext=null,soundEnabled=false;
 let musicTimer=null,musicStep=0;
+let answered=false;
 
-function tone(freq,duration=.2,volume=.06,type="sine"){
+function getAudio(){
+const AudioCtor=window.AudioContext||window.webkitAudioContext;
+if(!AudioCtor)return null;
+if(!audioContext)audioContext=new AudioCtor();
+return audioContext;
+}
+
+function tone(freq,duration=.18,volume=.035,type="sine",when=0){
 if(!soundEnabled||!audioContext)return;
+const t=audioContext.currentTime+when;
 const osc=audioContext.createOscillator();
 const gain=audioContext.createGain();
 osc.type=type;
-osc.frequency.value=freq;
-gain.gain.setValueAtTime(volume,audioContext.currentTime);
-gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
+osc.frequency.setValueAtTime(freq,t);
+gain.gain.setValueAtTime(.0001,t);
+gain.gain.exponentialRampToValueAtTime(volume,t+.015);
+gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
 osc.connect(gain);
 gain.connect(audioContext.destination);
-osc.start();
-osc.stop(audioContext.currentTime+duration);
+osc.start(t);
+osc.stop(t+duration+.03);
+}
+
+function playCoin(){
+tone(1046,.12,.045);
+tone(1568,.22,.025,"sine",.09);
+}
+
+function playCorrect(){
+tone(660,.13,.04,"triangle");
+tone(880,.2,.04,"triangle",.13);
+playCoin();
+}
+
+function playWrong(){
+tone(220,.25,.04,"triangle");
+tone(165,.28,.03,"triangle",.15);
 }
 
 function startMusic(){
 if(musicTimer)return;
-const melody=[392,494,587,494,440,523,659,523];
+const bass=[98,98,123.47,98,82.41,82.41,110,123.47];
+const lead=[392,523.25,587.33,523.25,440,523.25,659.25,587.33];
+
 musicTimer=setInterval(()=>{
 if(!soundEnabled)return;
-tone(melody[musicStep%melody.length],.55,.018,"sine");
-if(musicStep%4===0)tone(196,.45,.012,"triangle");
+const step=musicStep%8;
+tone(bass[step],.28,.018,"triangle");
+if(step%2===0)tone(lead[step],.16,.012,"sine",.04);
+if(step===0||step===4)tone(65,.08,.012,"square",.02);
 musicStep++;
-},650);
+},360);
 }
 
 function stopMusic(){
+if(musicTimer){
 clearInterval(musicTimer);
 musicTimer=null;
 }
+}
 
 async function toggleSound(){
-if(!audioContext){
-audioContext=new(window.AudioContext||window.webkitAudioContext)();
+const ctx=getAudio();
+if(!ctx){
+document.getElementById("musicStatus").textContent="Audio not supported";
+return;
 }
-if(audioContext.state==="suspended")await audioContext.resume();
+if(ctx.state==="suspended")await ctx.resume();
 soundEnabled=!soundEnabled;
 
 document.getElementById("soundBtn").textContent=
@@ -114,24 +233,38 @@ document.getElementById("musicStatus").textContent=
 soundEnabled?"Money Vibe Music Playing 🎵":"Music Paused";
 
 if(soundEnabled){
-tone(523,.2,.06);
+tone(523,.16,.04);
 startMusic();
 }else{
 stopMusic();
 }
 }
 
-function startGame(){
+async function ensureAudio(){
 if(!soundEnabled){
-toggleSound();
+const ctx=getAudio();
+if(ctx){
+if(ctx.state==="suspended")await ctx.resume();
+soundEnabled=true;
+document.getElementById("soundBtn").textContent="🔊 SOUND ON";
+document.getElementById("musicStatus").textContent="Money Music Playing 🎵";
+startMusic();
 }
-tone(500,.12);
+}
+}
+
+async function startGame(){
+await ensureAudio();
+tone(500,.12,.035);
 index=0;
 score=0;
+answered=false;
+
 document.getElementById("score").textContent=score;
 document.getElementById("result").textContent="";
 document.getElementById("start").disabled=true;
 document.getElementById("start").textContent="PLAYING...";
+
 showQuestion();
 }
 
@@ -143,12 +276,13 @@ document.getElementById("result").textContent=
 "Your score: "+score+"/"+questions.length;
 document.getElementById("start").disabled=false;
 document.getElementById("start").textContent="PLAY AGAIN";
-tone(523,.3);
-setTimeout(()=>tone(659,.3),180);
-setTimeout(()=>tone(784,.4),360);
+tone(523,.2,.035);
+tone(659,.2,.035,"sine",.16);
+tone(784,.32,.035,"sine",.32);
 return;
 }
 
+answered=false;
 const q=questions[index];
 document.getElementById("question").textContent=
 "Question "+(index+1)+": "+q.q;
@@ -158,21 +292,30 @@ q.a.forEach((answer,i)=>{
 const b=document.createElement("button");
 b.className="option";
 b.textContent=answer;
-b.onclick=()=>checkAnswer(i,b);
+b.onclick=()=>checkAnswer(i);
 document.getElementById("options").appendChild(b);
 });
 }
 
-function checkAnswer(i,button){
-document.querySelectorAll(".option").forEach(b=>b.disabled=true);
+function checkAnswer(i){
+if(answered)return;
+answered=true;
 
-if(i===questions[index].c){
+const correct=questions[index].c;
+
+document.querySelectorAll(".option").forEach((b,j)=>{
+b.disabled=true;
+if(j===correct)b.classList.add("correct");
+else if(j===i)b.classList.add("wrong");
+});
+
+if(i===correct){
 score++;
-document.getElementById("result").textContent="✅ Correct Answer!";
-tone(880,.3,.08);
+document.getElementById("result").textContent="✅ Correct Answer! Great job!";
+playCorrect();
 }else{
-document.getElementById("result").textContent="❌ Wrong Answer!";
-tone(180,.35,.07,"triangle");
+document.getElementById("result").textContent="❌ Wrong Answer! Try again.";
+playWrong();
 }
 
 document.getElementById("score").textContent=score;
@@ -181,20 +324,29 @@ setTimeout(()=>{
 index++;
 document.getElementById("result").textContent="";
 showQuestion();
-},900);
+},1100);
 }
 
-// Floating money notes
+// MONEY RAIN ANIMATION
 function createMoney(){
+const layer=document.getElementById("moneyRain");
+if(layer.childElementCount>24)return;
+
 const note=document.createElement("div");
 note.className="money";
-note.textContent=["💵","💸","🪙"][Math.floor(Math.random()*3)];
-note.style.left=Math.random()*95+"vw";
-note.style.animationDuration=(5+Math.random()*5)+"s";
-document.body.appendChild(note);
-setTimeout(()=>note.remove(),11000);
+note.textContent=["💵","💸","🪙","💰"][Math.floor(Math.random()*4)];
+note.style.left=Math.random()*96+"vw";
+note.style.fontSize=(23+Math.random()*17)+"px";
+note.style.animationDuration=(6+Math.random()*5)+"s";
+note.style.setProperty("--drift",(Math.random()*120-60)+"px");
+
+layer.appendChild(note);
+note.addEventListener("animationend",()=>note.remove(),{once:true});
 }
-setInterval(createMoney,900);
+
+createMoney();
+setInterval(createMoney,500);
+
 </script>
 </body>
 </html>
