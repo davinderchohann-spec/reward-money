@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reward Money - Daily Fun Challenge</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#10152b;color:white}
+header{padding:22px;text-align:center;background:#202b55}
+h1{color:#ffd34e;margin:0}
+main{max-width:600px;margin:30px auto;padding:20px}
+.card{background:#202b55;border-radius:18px;padding:24px;margin:18px 0;text-align:center}
+button{background:#ffd34e;border:0;padding:14px 28px;border-radius:12px;font-weight:bold;font-size:17px;cursor:pointer}
+button:disabled{opacity:.5}
+#question{font-size:22px;margin:22px 0}
+.option{display:block;width:100%;margin:10px 0}
+#result{font-size:20px;margin:18px}
+.ad{border:1px dashed #8995c5;padding:22px;border-radius:12px;text-align:center;color:#c8d0ee;margin:20px 0}
+small{color:#c8d0ee}
+</style>
+</head>
+<body>
+<header>
+<h1>🎁 REWARD MONEY</h1>
+<p>Play • Learn • Enjoy</p>
+</header>
+<main>
+<div class="card">
+<h2>Daily Knowledge Challenge</h2>
+<p>Answer fun questions and improve your knowledge.</p>
+<div id="question">Ready to play?</div>
+<div id="options"></div>
+<div id="result"></div>
+<button id="start" onclick="startGame()">START CHALLENGE</button>
+<p>Score: <b id="score">0</b></p>
+</div>
+
+<div class="ad">
+<b>Advertisement</b>
+<p>Ad space — ads will appear here after approval and proper integration.</p>
+</div>
+
+<div class="card">
+<h3>About Reward Money</h3>
+<p>Enjoy free quizzes and daily knowledge challenges.</p>
+<small>No cash or bank-transfer rewards are promised.</small>
+</div>
+</main>
+<script>
+const questions=[
+{q:"Which planet is called the Red Planet?",a:["Earth","Mars","Venus"],c:1},
+{q:"How many days are in a week?",a:["5","7","10"],c:1},
+{q:"Which animal is known as the King of the Jungle?",a:["Lion","Tiger","Elephant"],c:0},
+{q:"What is the capital of India?",a:["Mumbai","New Delhi","Chennai"],c:1},
+{q:"How many colours are in a rainbow?",a:["5","6","7"],c:2}
+];
+let index=0,score=0;
+function startGame(){
+index=0;score=0;
+document.getElementById("score").textContent=score;
+document.getElementById("result").textContent="";
+document.getElementById("start").disabled=true;
+showQuestion();
+}
+function showQuestion(){
+if(index>=questions.length){
+document.getElementById("question").textContent="Challenge completed!";
+document.getElementById("options").innerHTML="";
+document.getElementById("result").textContent="Your score: "+score+"/"+questions.length;
+document.getElementById("start").disabled=false;
+document.getElementById("start").textContent="PLAY AGAIN";
+return;
+}
+const q=questions[index];
+document.getElementById("question").textContent=q.q;
+document.getElementById("options").innerHTML="";
+q.a.forEach((answer,i)=>{
+const b=document.createElement("button");
+b.className="option";
+b.textContent=answer;
+b.onclick=()=>checkAnswer(i);
+document.getElementById("options").appendChild(b);
+});
+}
+function checkAnswer(i){
+if(i===questions[index].c)score++;
+document.getElementById("score").textContent=score;
+index++;
+showQuestion();
+}
+</script>
+</body>
+</html>
